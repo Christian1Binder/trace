@@ -395,6 +395,22 @@
         left: 8px;
       }
     }
+    @media (max-width: 600px) {
+      nav {
+        gap: 4px;
+        padding: 0 6px;
+        font-size: 12px;
+      }
+      #list {
+        padding: 18px 12px;
+      }
+      .item span {
+        flex: 1;
+      }
+      .item .tag {
+        flex: none;
+      }
+    }
   </style>
   <header>
     <svg viewBox="0 0 36 36">
@@ -512,71 +528,334 @@
       fmt = (t) =>
         t ? t.slice(8, 10) + "." + t.slice(5, 7) + ". " + t.slice(11) : "–";
     function example() {
-      let at = (t) => now().slice(0, 11) + t;
-      return {
-        name: "Schichtübergabe",
-        demo: true,
-        edges: [
-          [1, 3],
-          [2, 3],
-          [3, 4],
-          [3, 5],
+      const day = now().slice(0, 11);
+      const rows = [
+        [
+          "06:30",
+          0,
+          "Übergabebuch",
+          "Nachtdienst meldet keine offenen Störungen. Die letzte Funktionsprüfung erfolgte um 05:40 Uhr.",
+          0,
+          0,
         ],
-        cards: [
+        [
+          "06:42",
+          1,
+          "„Alles ausgefallen“",
+          "Arbeitsgruppe Nord kann die Übergabeliste an drei Plätzen nicht öffnen. Der Frühdienst vermutet einen Gesamtausfall.",
+          0,
+          1,
+        ],
+        [
+          "06:44",
+          1,
+          "Süd hat Zugriff",
+          "Arbeitsgruppe Süd öffnet eine Datei. Noch unklar, ob es dieselbe Liste oder eine lokale Kopie ist.",
+          0,
+          2,
+        ],
+        [
+          "06:46",
+          2,
+          "Übergabe gefährdet",
+          "Um 07:30 Uhr wird eine gemeinsame, aktuelle Liste benötigt. Zwei parallel bearbeitete Fassungen wären fehleranfällig.",
+          1,
+          1,
+        ],
+        [
+          "06:48",
+          3,
+          "Zentraler Ausfall?",
+          "Wenn der Dienst insgesamt ausfällt, müsste auch Süd beim Abruf derselben aktuellen Liste scheitern.",
+          1,
+          0,
+        ],
+        [
+          "06:49",
+          3,
+          "Fehlende Rechte?",
+          "Die drei betroffenen Personen gehören derselben Arbeitsgruppe an. Die Gruppenzuordnung ist zu prüfen.",
+          1,
+          2,
+        ],
+        [
+          "06:51",
+          4,
+          "Abruf vergleichen",
+          "Beide Gruppen öffnen dieselbe Liste. Dateistand und Uhrzeit festhalten.",
+          2,
+          0,
+          "Service-Team",
+          "07:00",
+          2,
+          ["Dateistand vergleichen", "Ergebnis melden"],
+        ],
+        [
+          "06:52",
+          4,
+          "Rechte abgleichen",
+          "Soll- und Ist-Zuordnung für Nord vergleichen. Keine pauschale Freigabe.",
+          2,
+          2,
+          "Admin-Team",
+          "07:05",
+          2,
+          ["Soll prüfen", "Ist dokumentieren"],
+        ],
+        [
+          "06:58",
+          0,
+          "Testprotokoll Süd",
+          "Süd öffnet die aktuelle Liste direkt. Nord erhält beim selben Dokument eine Zugriffsverweigerung. Ein Gesamtausfall ist damit widerlegt.",
+          3,
+          0,
+        ],
+        [
+          "07:02",
+          0,
+          "Gruppenprotokoll",
+          "Bei der nächtlichen Umstellung wurden drei Zuordnungen für Nord ausgelassen. Die übrigen Einträge stimmen.",
+          3,
+          2,
+        ],
+        [
+          "07:04",
+          2,
+          "Ursache eingegrenzt",
+          "Der Dienst ist verfügbar. Die drei fehlenden Zuordnungen erklären den Unterschied zwischen Nord und Süd.",
+          3,
+          1,
+        ],
+        [
+          "07:06",
+          5,
+          "Gezielt korrigieren",
+          "Nur die drei bestätigten Zuordnungen nach Freigabe wiederherstellen. Süd führt bis zur Abnahme die einzige verbindliche Liste weiter.",
+          4,
+          1,
+        ],
+        [
+          "07:08",
+          4,
+          "Zugriff herstellen",
+          "Freigabe dokumentieren, Zuordnungen korrigieren und alle drei Plätze einzeln prüfen.",
+          4,
+          0,
+          "Admin-Team",
+          "07:20",
+          1,
           [
-            "Übergabeprotokoll",
-            0,
-            "06:30",
-            "Keine Störung dokumentiert.",
-            0,
-            0,
+            "Freigabe dokumentieren",
+            "Zuordnungen korrigieren",
+            "Dritten Platz prüfen",
           ],
+        ],
+        [
+          "07:14",
+          1,
+          "Zwei von drei bereit",
+          "Zwei Plätze können wieder arbeiten. Am dritten Platz ist gerade niemand für die Gegenprobe verfügbar.",
+          5,
+          0,
+        ],
+        [
+          "07:15",
+          4,
+          "Abnahme einholen",
+          "Wer übernimmt die Gegenprobe am dritten Platz? Ergebnis an die Schichtleitung melden. Erst danach die Übergabe abschließen.",
+          5,
+          1,
+          "",
+          "07:25",
+          0,
           [
-            "Frühdienst",
-            1,
-            "06:45",
-            "Zugriff auf die Dateiablage fehlt.",
-            0,
-            244,
+            "Vertretung benennen",
+            "Zugriff bestätigen",
+            "Schichtleitung informieren",
           ],
-          ["Dateiablage", 2, "06:45", "Zugriff gestört", 322, 122],
-          [
-            "Rechte geändert?",
-            3,
-            "06:48",
-            "Eine Änderung der Berechtigungen ist noch ungeprüft.",
-            644,
-            0,
-          ],
-          [
-            "Berechtigungen prüfen",
-            4,
-            "06:50",
-            "Zugriff mit einem Testkonto nachvollziehen und Ergebnis melden.",
-            644,
-            244,
-          ],
-        ].map(([title, type, t, note, x, y], i) => ({
-          id: i + 1,
-          title,
-          type,
-          at: at(t),
-          note,
-          x: innerWidth < 600 ? [0, 258, 129, 0, 258][i] : x,
-          y: innerWidth < 600 ? [0, 0, 203, 406, 406][i] : y,
-          owner: i === 4 ? "Admin-Team 1" : "",
-          due: i === 4 ? at("07:15") : "",
-          state: i === 4 ? 1 : 0,
-          tasks:
-            i === 4
-              ? [
-                  ["Testkonto prüfen", true],
-                  ["Rechte abgleichen", false],
-                  ["Ergebnis melden", false],
-                ]
-              : [],
-        })),
+        ],
+        [
+          "07:16",
+          4,
+          "Wiederholung vermeiden",
+          "Prüfen, ob weitere Arbeitsgruppen bei der Umstellung übergangen wurden. Prüfschritt ins Übergabebuch aufnehmen.",
+          4,
+          2,
+          "Qualitätsteam",
+          "09:00",
+          0,
+          ["Stichprobe durchführen", "Prüfschritt ergänzen"],
+        ],
+      ];
+      return {
+        name: "Frühdienst · Übergabe 07:30",
+        demo: true,
+        lesson: 2,
+        edges: [
+          [1, 5],
+          [2, 4],
+          [3, 4],
+          [4, 5],
+          [4, 6],
+          [5, 7],
+          [6, 8],
+          [7, 9],
+          [8, 10],
+          [9, 11],
+          [10, 11],
+          [11, 12],
+          [12, 13],
+          [13, 14],
+          [14, 15],
+          [12, 15],
+          [12, 16],
+        ],
+        cards: rows.map(
+          (
+            [
+              t,
+              type,
+              title,
+              note,
+              x,
+              y,
+              owner = "",
+              due = "",
+              state = 0,
+              tasks = [],
+            ],
+            i,
+          ) => ({
+            id: i + 1,
+            type,
+            title,
+            note,
+            x: x * 296,
+            y: y * 175,
+            at: day + t,
+            owner,
+            due: due ? day + due : "",
+            state,
+            tasks: tasks.map((v, j) => [
+              v,
+              state === 2 || (state === 1 && j < 2),
+            ]),
+          }),
+        ),
       };
+    }
+    function focusCard(id) {
+      sel = id;
+      switchTab(0);
+      let c = current();
+      if (!c) return;
+      z = Math.min(1.15, area.clientWidth / 310);
+      x = area.clientWidth / 2 - (c.x + 117) * z;
+      y = (area.clientHeight - 45) / 2 - (c.y + 57) * z;
+      transform();
+      panel.classList.add("open");
+      panel.scrollTop = 0;
+    }
+    function stage(id) {
+      let c = project().cards.find((c) => c.id === id);
+      if (!c) return;
+      cut = c.at;
+      sel = id;
+      linking = false;
+      draw();
+      $("list").scrollTop = 0;
+    }
+    function analysis() {
+      let p = project(),
+        out = "";
+      if (p.lesson === 2) {
+        out +=
+          '<span class="tag">TRACE 0.2 · Geführte Übung</span><h2>Ist die Übergabe um 07:30 sicher?</h2><p>Du führst die Frühschicht. Wähle eine Station, um die damals erfassten Karten zu sehen. Öffne eine Karte im Netz oder wechsle zur ABF-Ansicht. Status und Checklisten zeigen stets den letzten Bearbeitungsstand.</p>';
+        let steps = [
+          [
+            4,
+            "Meldungen vergleichen",
+            "Nord meldet einen Ausfall, Süd hat Zugriff. Prüfen beide dieselbe Datei?",
+          ],
+          [
+            8,
+            "Prüfaufträge trennen",
+            "Vergleiche die beiden Hypothesen mit den jeweiligen Prüfaufträgen. Welche Beobachtung würde einen Gesamtausfall ausschließen?",
+          ],
+          [
+            11,
+            "Befunde bewerten",
+            "Süd öffnet dieselbe Datei. Das Gruppenprotokoll erklärt die Abweichung. Welche Maßnahme wäre angemessen?",
+          ],
+          [
+            12,
+            "Entscheidung prüfen",
+            "Warum bleibt die Liste bei Süd? Öffne die Entscheidung und prüfe ihre Begründung.",
+          ],
+          [
+            16,
+            "Übergabe absichern",
+            "Für einen Platz fehlt die Gegenprobe. Öffne „Abnahme einholen“, ergänze eine Zuständigkeit und prüfe, wie sich die Analyse ändert.",
+          ],
+        ];
+        for (let [id, title, note] of steps) {
+          let c = p.cards.find((c) => c.id === id);
+          if (!c) continue;
+          let active = c.at === (cut || times.at(-1));
+          out +=
+            '<button class="item ' +
+            (active ? "selected" : "") +
+            '" onclick="stage(' +
+            id +
+            ')"><span class="tag">' +
+            esc(c.at.slice(11)) +
+            "</span><span>" +
+            title +
+            "</span></button>";
+          if (active) out += "<p>" + note + "</p>";
+        }
+      }
+      let hits = [];
+      for (let c of visible) {
+        let neighbors = p.edges
+          .filter((e) => e.includes(c.id))
+          .map((e) => visible.find((n) => n.id !== c.id && e.includes(n.id)))
+          .filter(Boolean);
+        let reasons = [];
+        if (!neighbors.length) reasons.push("Ohne Verbindung");
+        if (c.type === 4) {
+          if (c.state !== 2 && !c.owner) reasons.push("Zuständigkeit fehlt");
+          if (c.state !== 2 && !c.due) reasons.push("Keine Frist");
+          if (c.due && c.due < c.at) reasons.push("Frist vor Erfassung");
+          if (c.state === 2 && c.tasks.some((t) => !t[1]))
+            reasons.push("Erledigt mit offenen Schritten");
+        }
+        if (c.type === 3 && !neighbors.some((n) => n.type === 4))
+          reasons.push("Kein Prüfauftrag verknüpft");
+        if (c.type === 5 && !neighbors.some((n) => [0, 2].includes(n.type)))
+          reasons.push("Beleg oder Sachverhalt fehlt");
+        if (reasons.length) hits.push([c, reasons.join(" · ")]);
+      }
+      let row = ([c, msg]) =>
+        '<button class="item" onclick="focusCard(' +
+        c.id +
+        ')"><span>' +
+        tag(c) +
+        "<br>" +
+        esc(c.title) +
+        '</span><span class="push" style="color:#ffce80">' +
+        esc(msg) +
+        "</span></button>";
+      $("list").innerHTML =
+        out +
+        "<h3>Regelprüfung · " +
+        hits.length +
+        " Hinweise</h3>" +
+        hits.map(row).join("") +
+        "<h3>Erfasste Karten · " +
+        visible.length +
+        "</h3>" +
+        visible.map((c) => row([c, c.at.slice(11) + " ↗"])).join("");
     }
     let db = [example()],
       idx = 0,
@@ -592,7 +871,11 @@
     } catch {
       saved = false;
     }
-    let tab = 0,
+    if (!db.some((p) => p.lesson === 2)) {
+      db.push(example());
+      if (db[idx].demo) idx = db.length - 1;
+    }
+    let tab = db[idx].lesson === 2 ? 4 : 0,
       sel = db[idx].cards.at(-1)?.id,
       cut = null,
       visible = [],
@@ -667,7 +950,7 @@
       $("start").textContent = fmt(times[0]);
       $("end").textContent = fmt(times.at(-1));
       $("tabs").innerHTML =
-        ["Verknüpfungen", "Chronik", "Aufträge", "ABF"]
+        ["Netz", "Chronik", "Aufträge", "ABF", "Analyse"]
           .map(
             (t, i) =>
               '<button class="' +
@@ -675,7 +958,7 @@
               '" onclick="switchTab(' +
               i +
               ')">' +
-              icon([6, 7, 4, 0][i]) +
+              icon([6, 7, 4, 0, 5][i]) +
               t +
               "</button>",
           )
@@ -724,6 +1007,7 @@
       panel.classList.remove("open");
       draw();
       if (!tab) fit();
+      else $("list").scrollTop = 0;
     }
     function lines() {
       $("lines").innerHTML = project()
@@ -971,6 +1255,7 @@
         .join("");
     }
     function showList() {
+      if (tab === 4) return analysis();
       let items = visible.filter((c) => tab !== 2 || c.type === 4);
       if (tab === 3) {
         let report = ["Ansprechen", "Beurteilen", "Folgern"]
@@ -1180,7 +1465,7 @@
             "text",
             "required",
           ) +
-          '<button>Umbenennen</button><hr><button type="button" class="main full" onclick="newProject()">＋ Neuer Vorgang</button><p><button type="button" onclick="download(\'TRACE.json\',JSON.stringify(project()))">Vorgang exportieren</button></p><label>JSON als neuen Vorgang importieren<input type="file" accept=".json" onchange="readProject(this.files[0])"></label><hr><small>Prototyp · Nur Übungsdaten. Speicherung unverschlüsselt in diesem Browser. Für eine Sicherung jeden Vorgang separat exportieren. Der Zeitfilter berücksichtigt Erfassungszeiten, keine früheren Bearbeitungsstände.</small>',
+          '<button>Umbenennen</button><hr><button type="button" class="main full" onclick="newProject()">＋ Neuer Vorgang</button><button type="button" class="full" onclick="openProject(db.push(example())-1);switchTab(4)">Übung neu starten (Kopie)</button><p><button type="button" onclick="download(\'TRACE.json\',JSON.stringify(project()))">Vorgang exportieren</button></p><label>JSON als neuen Vorgang importieren<input type="file" accept=".json" onchange="readProject(this.files[0])"></label><hr><small>Prototyp · Nur Übungsdaten. Speicherung unverschlüsselt in diesem Browser. Für eine Sicherung jeden Vorgang separat exportieren. Der Zeitfilter berücksichtigt Erfassungszeiten, keine früheren Bearbeitungsstände.</small>',
         () => {
           if ($("rename").value.trim()) {
             project().name = $("rename").value.trim();
